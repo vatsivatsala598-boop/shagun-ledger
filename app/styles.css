@@ -1,0 +1,45 @@
+/* Palette: maroon, gold and cream as requested for the festive look. */
+:root { --maroon: #7a1f2b; --gold: #c9a227; --cream: #fdf6e3; --ink: #2a1a1a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Georgia, serif; background: var(--cream); color: var(--ink); padding-bottom: 4.5rem; }
+header { background: var(--maroon); color: var(--cream); padding: 1rem; border-bottom: 4px solid var(--gold); }
+h1, h2 { margin: 0; }
+main { padding: 1rem; max-width: 56rem; }
+
+/* Navigation sits at the bottom on phones for easy thumb reach. */
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--maroon); }
+nav a { flex: 1; text-align: center; padding: 1rem 0.25rem; color: var(--cream); text-decoration: none; }
+nav a[aria-current] { background: var(--gold); color: var(--ink); font-weight: bold; }
+
+/* Cards, forms and buttons use large tap targets. */
+.card { background: #fff; border: 1px solid var(--gold); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+label { display: block; margin-bottom: 0.75rem; }
+input, select { display: block; width: 100%; min-height: 2.75rem; padding: 0.5rem; font: inherit; }
+button, .card a { min-height: 2.75rem; padding: 0.6rem 1rem; margin: 0.25rem 0.5rem 0.25rem 0; font: inherit; display: inline-block; }
+button { background: var(--maroon); color: var(--cream); border: 0; border-radius: 6px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Tables scroll sideways inside their own box on small screens. */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { padding: 0.5rem; border-bottom: 1px solid #e8dcc0; text-align: left; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+.stat { background: #fff; border-left: 4px solid var(--gold); padding: 0.75rem; }
+.stat strong { display: block; font-size: 1.6rem; color: var(--maroon); }
+
+/* Budget bars turn red when spending passes the plan. */
+.bar { background: #eadfc4; height: 0.75rem; border-radius: 6px; margin: 0.4rem 0; }
+.fill { background: var(--gold); height: 100%; border-radius: 6px; }
+.fill.over, .warn { background: none; color: #a11; }
+.fill.over { background: #a11; }
+.toast {
+  position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: 6px;
+}
+.toast.error { background: #a11; }
+
+/* Wide screens move navigation to a left sidebar. */
+@media (min-width: 52rem) {
+  body { padding: 0 0 0 9rem; }
+  nav { top: 0; right: auto; width: 9rem; flex-direction: column; padding-top: 6rem; }
+}
